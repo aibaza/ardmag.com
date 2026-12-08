@@ -36,8 +36,8 @@ Carotele noastre [lucrează atât uscat, cât și umed][ref:1]. Cu apă găureș
 
 După ce ai verificat compatibilitatea, locul lucrării te ajută să alegi:
 
-- **Blatul e deja montat**, în bucătărie ori baie: un producător de carote uscate pentru granit, Alpha, recomandă aici găurirea uscată, pentru că apa în casă înseamnă [o curățenie lungă și costisitoare][ref:4].
-- **Piesa e încă în atelier**: dacă și carota, și scula permit apa, același producător [recomandă găurirea umedă oricând se poate][ref:4], chiar și la carotele făcute pentru uscat.
+- **Blatul e deja montat**, în bucătărie ori baie: producătorii de carote uscate pentru granit pe care îi cităm recomandă găurirea uscată ([nota tehnică][ref:4], [ghidul de folosire][ref:6]), pentru că apa în casă înseamnă o curățenie lungă și costisitoare.
+- **Piesa e încă în atelier**: dacă și carota, și scula permit apa, aceiași producători recomandă găurirea umedă oricând se poate, chiar și la carotele făcute pentru uscat ([nota tehnică][ref:4], [ghidul de folosire][ref:6]).
 
 ## Ce ne trimiți
 
@@ -54,6 +54,7 @@ Un mesaj bun arată așa: „Avem un blat de granit de 3 cm, deja montat, și tr
 - [Franke, instrucțiuni pentru montarea chiuvetelor Fragranite (Dedeman)](https://cdn.dedeman.ro/media/catalog/product/fise-tehnice/Instuctiuni_pentru_montarea_si_intretinerea_chiuvetelor_fragranite_3.pdf)
 - [Alpha Professional Tools, note tehnice pentru carotele uscate](https://www.masterwholesale.com/media/alpha-dry-core-bits-techinfo.pdf)
 - [Burghie diamantate pe ARDmag](https://ardmag.ro/products/burghiu)
+- [DAMO Diamond Tools, cum folosești carotele uscate](https://toolskitchen.com/how-to)
 - [Contact ARDmag](https://ardmag.ro/contact)
 
 [ref:1]: https://ardmag.ro/products/carote-diamantate
@@ -61,3 +62,4 @@ Un mesaj bun arată așa: „Avem un blat de granit de 3 cm, deja montat, și tr
 [ref:3]: https://cdn.dedeman.ro/media/catalog/product/fise-tehnice/Instuctiuni_pentru_montarea_si_intretinerea_chiuvetelor_fragranite_3.pdf
 [ref:4]: https://www.masterwholesale.com/media/alpha-dry-core-bits-techinfo.pdf
 [ref:5]: https://ardmag.ro/products/burghiu
+[ref:6]: https://toolskitchen.com/how-to
