@@ -1,5 +1,5 @@
 ---
-title: "În baie nu înseamnă sub apă: când scoți Eliox din lucrare"
+title: "În baie nu înseamnă sub apă: când nu folosești Eliox pentru o lucrare"
 description: "Eliox cere suport uscat și nu e pentru imersie. Ce alegi când piatra e umedă la lipire și ce ne întrebi când piesa stă în apă."
 publishedAt: "2026-12-02"
 status: "published"
@@ -22,7 +22,7 @@ ogImage: "/assets/articles/eliox-zona-umeda-imersie/og.webp"
 
 ## Trei situații, trei decizii
 
-**1. Piatra sau suportul sunt încă umede când lipești.** Eliox iese din lucrare. Aceeași cerință de suport uscat o au și Glaxs Easy, Fixtop, Rivo, Tixo XE, Gravity și StrongEdge 45. În oferta noastră, două fișe Tenax acceptă suprafețe umede:
+**1. Piatra sau suportul sunt încă umede când lipești.** Nu se folosește Eliox. Aceeași cerință de suport uscat o au și Glaxs Easy, Fixtop, Rivo, Tixo XE, Gravity și StrongEdge 45. În oferta noastră, două produse Tenax se recomandă pentru suprafețe umede:
 
 - **[Domo 10][ref:4]**, mastic epoxidic 1:1, [„chiar și pe suprafețe umede”][ref:5], recomandat de producător pentru exterior în condiții extreme și pentru lipiri mixte (piatră pe metal, sticlă sau ciment). Se taie și se lustruiește după minimum 24 de ore, la 25°C. E o pastă albă, iar fișa îi dă îngălbenire ridicată la testul de exterior: nu îl alegi pentru o îmbinare la vedere.
 - **[Mastic Semisolid Wet][ref:6]**, poliesteric, colorabil, cu [aderență și pe suprafețe umede][ref:7], pentru umplerea golurilor (de exemplu la travertin), reparații și lipiri. Timpul de lucru recomandat este de 15–20 de minute, la 25°C.
