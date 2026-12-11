@@ -2132,3 +2132,15 @@ ClickUp/time entry:
 - Verificat pe live (Store API, coșuri de probă fără comandă): Cluj 50 lei → Fan 19,11, Cargus card 44,60, Cargus ramburs 61,83, `source=cargus-api`; sesiune Stripe pentru Fan și Cargus card = 200; Cargus cotat card + ramburs → 400 cu mesajul pentru client; coș 550 lei → 0 la ambii curieri.
 - Neverificat: checkout-ul în browser, plata reală cu cardul (urmează comanda mică), pinul hărții din Contact. Fan a căzut o dată pe rezervă (18 lei) la o cotație lentă, comportament vechi.
 - Revenire: vezi runbook (întâi opțiunea, apoi flagul).
+
+## 2026-12-11 ~23:45 RO -- Media mutată în UE (bucketul R2 `adrmag-eu`)
+- Acordul DC (11.12, ~21:00 UTC): media de producție trece pe un bucket R2 cu jurisdicție EU, regula „Date în Europa”. Bucketul vechi `adrmag` rămâne o săptămână, pentru rollback.
+- Commit: `c3c8ddc`. Backend: `R2_ENDPOINT` opțional în `medusa-config.ts`, cu fallback la formula veche; la fel în scripturile din `scripts/`. Storefront: `media.ardmag.ro` implicit în `next.config.js`, `preconnect`/`dns-prefetch` din `layout.tsx` și smoke test (în loc de `pub-28d7….r2.dev`).
+- Copiere `adrmag` → `adrmag-eu`: 737 obiecte, 205 MiB, `rclone check` 0 diferențe, metadate (`content-type`, `cache-control`) identice.
+- Staging: variabile R2 pe `adrmag-eu` (cheie nouă, item 1Password „ARDmag — Cloudflare R2 — media Railway — EU (adrmag-eu) — PROD — 2026-12-11”), `railway up` edb2e807 SUCCESS; încărcare prin `/admin/uploads` → 4 obiecte în `adrmag-eu`, citire publică identică, ștergere.
+- Producție: aceleași variabile, `railway up` d53eb219 SUCCESS; aceeași probă de încărcare/citire/ștergere, nimic scris în bucketul vechi.
+- Baza de producție: 24 de rânduri cu `pub-28d7….r2.dev` rescrise spre `media.ardmag.ro` (8 `cart_line_item`, 6 `order_line_item`, 10 `notification`), într-o tranzacție cu numărători verificate. Valorile vechi: `/srv/paperclip/backups/ardmag-prod-inainte-r2-eu-20261211.csv` (vm-aibaza). Staging nu avea niciun URL `pub-28d7`.
+- `media.ardmag.ro` mutat pe `adrmag-eu` fără pauză: un Worker temporar pe ruta `media.ardmag.ro/*` a servit din `adrmag-eu` cât timp domeniul a fost detașat și reatașat; la prima scoatere a rutei (21:31 UTC) au apărut ~1 minut câteva 403, ruta a fost repusă, apoi scoasă definitiv la 21:42 UTC. Worker-ul a fost șters.
+- Vercel Production c3c8ddc READY. Verificat pe live: 24 de pagini (home, /produse, categorii, produse) și 640 de URL-uri de imagini, toate 200 de pe `media.ardmag.ro`; toate cele 737 de obiecte și cele 167 de URL-uri din baza de producție răspund 200 direct din `adrmag-eu`.
+- Neverificat: smoke-ul Playwright (nu a rulat); ClickUp necompletat, conectorul nu era autorizat în sesiune.
+- Rollback cât timp există `adrmag`: variabilele R2 vechi în Railway (item „ARDmag — Cloudflare R2 — media Railway — PROD — 2026-10-24”, fără `R2_ENDPOINT`), redeploy, `media.ardmag.ro` reatașat la `adrmag`.

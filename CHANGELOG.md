@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-11 - Imaginile magazinului mutate in Uniunea Europeana
+
+- Imaginile produselor stau acum intr-un bucket Cloudflare R2 cu jurisdictie EU (`adrmag-eu`), la aceeasi adresa `media.ardmag.ro`. Mutarea s-a facut fara pauza vizibila pe site.
+- Backend-ul accepta `R2_ENDPOINT` pentru endpointul EU; storefront-ul foloseste `media.ardmag.ro` si ca valoare implicita. Linkurile vechi `pub-…r2.dev` din comenzi, cosuri si notificari au fost rescrise spre `media.ardmag.ro`.
+- Bucketul vechi ramane o saptamana pentru revenire, apoi se sterge cu acordul DC.
+
 ## 2026-11-24 - Cargus cu card si ramburs, cotatie reala, pregatit pentru productie
 
 - Fan Courier si Cargus accepta amandoua cardul si rambursul (decizia DC din 24.11). La Cargus, cotatia cu ramburs include comisionul curierului, calculat pe suma incasata reala; pagina de plata recoteaza, iar serverul refuza plata care nu se potriveste cu cotatia.
