@@ -1,8 +1,8 @@
 /**
- * Smoke test — ardmag.surcod.ro (Vercel prod)
+ * Smoke test — ardmag.ro (Vercel prod)
  *
  * Rulare:
- *   BASE_URL=https://ardmag.surcod.ro npx playwright test tests/e2e/smoke.spec.ts --project=chromium-desktop
+ *   BASE_URL=https://ardmag.ro npx playwright test tests/e2e/smoke.spec.ts --project=chromium-desktop
  *
  * Acoperire: homepage, category listing, filtre, sort, search, PDP, add-to-cart,
  *            cart CRUD, pagini statice, health check asset R2.
@@ -268,7 +268,8 @@ test("10. add to cart schimba butonul in success state", async ({ page }) => {
   await expect(addBtn).toHaveAttribute("aria-busy", "false", { timeout: 20000 })
 
   // Verifica ca nu e eroare de server action (niciun div[role=alert])
-  const errorMsg = page.locator("div[role=alert]")
+  // Doar alertele cu text: regiunile role=alert goale din pagina nu sunt erori.
+  const errorMsg = page.locator("div[role=alert]").filter({ hasText: /\S/ })
   if ((await errorMsg.count()) > 0) {
     console.log("10. WARN: eroare dupa add-to-cart:", await errorMsg.textContent())
   }
@@ -371,7 +372,8 @@ test("13. remove item din cart", async ({ page }) => {
     return
   }
 
-  const removeBtn = page.locator("button[aria-label='Sterge produsul']").first()
+  // Eticheta are diacritice si sufix din mai 2026: "Șterge produsul din coș".
+  const removeBtn = page.locator("button[aria-label^='Șterge produsul']").first()
   await expect(removeBtn).toBeVisible()
   await removeBtn.click({ force: true })
 

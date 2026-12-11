@@ -5,6 +5,15 @@ Format: data + commits + descriere + deploy URL + confirmare user.
 
 ---
 
+## 2026-12-11 -- Adaugarea in cos nu mai dureaza 15-22 s in timpul publicarilor
+
+- Cauza: build-ul de productie Vercel pregenera 781 de pagini (72 produse x 9 tari + 64 categorii) cu 3 workeri x 8 pagini, direct din backend-ul Medusa de productie. Timp de ~12 minute, `GET /store/products` raspundea in 10-19 s, iar `POST /store/carts` si `line-items` in 4-16 s (Railway httpLogs, IP-ul build-ului iad1). Fereastra se suprapune exact cu „Generating static pages” din build-ul `pkbyasybg` (21:49-22:01 UTC). Acelasi tipar apare la build-ul din 08.12 (08:22-08:29), deci problema era veche si nu tine de mutarea pe R2 EU. Smoke-ul din seara asta a rulat in timpul build-ului pornit de commitul de documentatie `7d72821`.
+- `aaff945`: `cpus: 1` si `staticGenerationMaxConcurrency: 2` in `next.config.js`. Build 20 min. Adaugarea in cos in timpul generarii statice: 2,2-3,8 s (29 de masuratori), dupa build ~1,2 s.
+- `93777a4` (decizia DC): productia pregenereaza numai `ro`, ca previzualizarile. Build 5 min, 158 de pagini, generare statica 4 min, timp in care adaugarea in cos a durat 3-4,6 s (doua bucle de masurare in paralel). Paginile altor tari se randeaza la prima vizita: `/dk/products/mastic-solid` si `/de/categories/slefuire-piatra` raspund 200 cu continut.
+- Smoke: testul 2 astepta `/ro/categories/`, dar regiunea implicita foloseste URL-uri fara prefix din aprilie (`a3687bc`). Testul 13 cauta eticheta veche „Sterge produsul”, schimbata in mai (`16eb79c`). Testul 10 raporta regiunile `role=alert` goale ca erori. Pe ardmag.ro, dupa corecturi: 21/21 pe desktop si 21/21 pe mobil. Proiectul tablet nu a fost rulat.
+- Toate cele 79 de cosuri create azi (21:56-23:01 UTC) erau de test (smoke, masurari, apeluri directe la backend): fara email, client, adresa completata, plata sau comanda, doar produsele din smoke. Magazinul avea inainte ~1 cos pe zi. Au fost sterse soft (`deleted_at`, si pe liniile si adresele lor), cu backup CSV in `vm-aibaza:/srv/paperclip/backup/ardmag-cosuri-test-20261211/`.
+- ClickUp: conectorul nu e autorizat in sesiune, deci nu s-a consemnat acolo.
+
 ## 2026-11-24 -- Cargus cu card si ramburs, verificat pe staging (nu e live)
 
 - Ramura `fix/cargus-cotatie-20261124`. Backend deploy pe staging (`5b7785fd`, SUCCESS), variabile `CARGUS_PRICE_TABLE_ID=293764` si `CARGUS_CHECKOUT_ENABLED=true`. Optiunea veche Cargus de pe staging (din aprilie) a fost stearsa soft; scriptul nou a creat `so_01M86XJXS27WGS4M9W8V0F536H`, iar a doua rulare nu a facut nimic.
