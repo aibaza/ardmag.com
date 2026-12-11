@@ -106,16 +106,17 @@ test("1. homepage incarca fara erori", async ({ page }) => {
 
 // ─────────────────────────────────────────────
 // 2. Navigare homepage -> categorie prin quick-cat
+// Regiunea implicita (ro) foloseste URL-uri fara prefix din aprilie 2026 (middleware, 301).
 // ─────────────────────────────────────────────
 test("2. click quick-cat duce la listing categorie", async ({ page }) => {
   await page.goto("/ro")
   await expect(page.locator(".quick-cats .qc").first()).toBeVisible()
 
   const firstCatHref = await page.locator(".quick-cats .qc").first().getAttribute("href")
-  expect(firstCatHref).toMatch(/\/ro\/categories\//)
+  expect(firstCatHref).toMatch(/^(\/ro)?\/categories\//)
 
   await page.locator(".quick-cats .qc").first().click()
-  await page.waitForURL(/\/ro\/categories\//)
+  await page.waitForURL(/\/categories\//)
 
   // Produse sau empty state
   const hasPcards = (await page.locator(".pcard").count()) > 0

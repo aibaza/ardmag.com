@@ -18,6 +18,11 @@ const RAILWAY_HOSTNAME = process.env.NEXT_PUBLIC_BACKEND_HOSTNAME || "api.ardmag
 const nextConfig = {
   reactStrictMode: true,
   experimental: {
+    // Build-ul de productie pregenereaza ~780 de pagini din backend-ul Medusa de productie.
+    // Implicit (3 workeri x 8 pagini) il satura ~12 minute: cererile magazinului live, inclusiv
+    // adaugarea in cos, ajungeau la 15-20 s. Doua pagini o data tin backend-ul liber pentru clienti.
+    cpus: 1,
+    staticGenerationMaxConcurrency: 2,
     staleTimes: {
       dynamic: 30,
       static: 180,

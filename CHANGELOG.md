@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-11 - Adaugarea in cos nu mai incetineste in timpul publicarilor
+
+- Fiecare publicare a site-ului pregenera simultan ~24 de pagini din backend-ul de productie si il incarca aproximativ 12 minute. In acest timp, adaugarea in cos dura 15-20 s pentru clienti. Problema exista si inainte de mutarea imaginilor in UE, de exemplu la publicarea din 8 decembrie.
+- Build-ul pregenereaza acum doua pagini o data. Paginile, preturile si continutul nu se schimba.
+- Testul de smoke pentru scurtaturile de categorie accepta adresele fara `/ro`, folosite de site din aprilie.
+
 ## 2026-12-11 - Imaginile magazinului mutate in Uniunea Europeana
 
 - Imaginile produselor stau acum intr-un bucket Cloudflare R2 cu jurisdictie EU (`adrmag-eu`), la aceeasi adresa `media.ardmag.ro`. Mutarea s-a facut fara pauza vizibila pe site.
