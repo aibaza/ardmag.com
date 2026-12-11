@@ -41,9 +41,10 @@ export async function generateStaticParams() {
   ])
 
   const toateTarile = regions.flatMap((r) => (r.countries ?? []).map((c) => c.iso_2).filter(Boolean))
-  // Previzualizările Vercel (VERCEL_ENV=preview, ex. articolele pregătite de aiBaza) pregenerează numai România:
-  // build-ul scade de la ~11 min la câteva minute, iar paginile rămân complete pe /ro. Producția rămâne la fel.
-  const countryCodes = process.env.VERCEL_ENV === "preview" && toateTarile.includes("ro") ? ["ro"] : toateTarile
+  // Build-ul pregenerează numai România, și în producție (decizia DC, 11.12.2026). Celelalte țări se randează
+  // la prima vizită și apoi stau în cache. Cu toate țările, build-ul de producție cerea ~780 de pagini și
+  // încărca backend-ul Medusa live ~12 minute, iar adăugarea în coș ajungea la 15-20 s.
+  const countryCodes = toateTarile.includes("ro") ? ["ro"] : toateTarile
   return categories.flatMap((cat) =>
     countryCodes.map((cc) => ({ countryCode: cc, category: [cat.handle ?? cat.name] }))
   )
