@@ -17,7 +17,7 @@ const MULTI_VARIANT_PRODUCT = "mastic-solid"
 // Categorie cu destule produse + filtre de brand
 const CAT_WITH_FILTERS = "/ro/categories/slefuire-piatra"
 // R2 hostname asteptat in img src
-const R2_HOST = "pub-28d7a4f80d924560ae8c2fe111240e4a.r2.dev"
+const R2_HOST = "media.ardmag.ro"
 
 // Pattern-uri de ignorat in erorile de console / request
 const IGNORED_PATTERNS = [

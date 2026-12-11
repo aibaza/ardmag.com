@@ -37,7 +37,7 @@ const R2_ACCOUNT_ID = process.env.R2_ACCOUNT_ID || ""
 const R2_ACCESS_KEY_ID = process.env.R2_ACCESS_KEY_ID || ""
 const R2_SECRET_ACCESS_KEY = process.env.R2_SECRET_ACCESS_KEY || ""
 const R2_BUCKET = process.env.R2_BUCKET || "adrmag"
-const R2_PUBLIC_URL = (process.env.R2_PUBLIC_URL || "https://pub-28d7a4f80d924560ae8c2fe111240e4a.r2.dev").replace(/\/$/, "")
+const R2_PUBLIC_URL = (process.env.R2_PUBLIC_URL || "https://media.ardmag.ro").replace(/\/$/, "")
 
 const STOCK_LOCATION = "sloc_01KPH3TTXD2AD13KRV3R56ETQT"
 const CATEGORY_ID = "pcat_01KPH384DGCVZX1QRDNMJ1CHYE" // slefuire-piatra
@@ -423,7 +423,7 @@ async function main() {
   }
   const s3 = new S3Client({
     region: "auto",
-    endpoint: `https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com`,
+    endpoint: process.env.R2_ENDPOINT || `https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com`,
     credentials: { accessKeyId: R2_ACCESS_KEY_ID, secretAccessKey: R2_SECRET_ACCESS_KEY },
     forcePathStyle: true,
   })

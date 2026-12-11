@@ -42,7 +42,9 @@ if (process.env.R2_ACCESS_KEY_ID && process.env.R2_SECRET_ACCESS_KEY) {
             secret_access_key: process.env.R2_SECRET_ACCESS_KEY,
             region: "auto",
             bucket: process.env.R2_BUCKET,
-            endpoint: `https://${process.env.R2_ACCOUNT_ID}.r2.cloudflarestorage.com`,
+            endpoint:
+              process.env.R2_ENDPOINT ||
+              `https://${process.env.R2_ACCOUNT_ID}.r2.cloudflarestorage.com`,
             cache_control: "public, max-age=31536000, immutable",
           },
         },

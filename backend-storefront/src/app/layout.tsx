@@ -68,8 +68,8 @@ export default function RootLayout(props: { children: React.ReactNode }) {
   return (
     <html lang="ro" suppressHydrationWarning className={`${plexSans.variable} ${plexMono.variable}`}>
       <head>
-        <link rel="preconnect" href="https://pub-28d7a4f80d924560ae8c2fe111240e4a.r2.dev" crossOrigin="anonymous" />
-        <link rel="dns-prefetch" href="https://pub-28d7a4f80d924560ae8c2fe111240e4a.r2.dev" />
+        <link rel="preconnect" href="https://media.ardmag.ro" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://media.ardmag.ro" />
       </head>
       <body>
         {/* First-party portfolio measurement: cookieless, fail-open, same-origin
