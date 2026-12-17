@@ -1,4 +1,5 @@
 import { Metadata } from "next"
+import { connection } from "next/server"
 import { TruckIcon, ReturnIcon, SecureIcon, SupportIcon } from '@modules/@shared/icons/TrustIcons'
 import { TrustBanner } from '@modules/@shared/components/trust-banner'
 import { SectionHead } from '@modules/@shared/components/section-head'
@@ -15,6 +16,7 @@ import { listProducts } from '@lib/data/products'
 import { productToCard } from '@lib/util/adapters/product-to-card'
 import { formatCategoryTitle } from '@lib/util/category-title'
 import { listArticles } from '@lib/blog'
+import { citesteRecenziiGbp } from '@modules/sections/google-reviews/gbp-snapshot'
 import { HttpTypes } from '@medusajs/types'
 
 const CAT_IMAGE_MAP: Record<string, string> = {
@@ -50,6 +52,15 @@ export const metadata: Metadata = {
 
 export default async function HomePage({ params }: Props) {
   const { countryCode } = await params
+
+  // Varianta 2 a recenziilor, numai unde RECENZII_SURSA=gbp (test.ardmag.ro); altfel ramane Places.
+  // connection(): pe aceasta cale pagina se randeaza la cerere, ca recenziile sa nu ramana in
+  // HTML-ul static al deployului peste limita de 30 de zile din politica Google.
+  let recenziiGbp: Awaited<ReturnType<typeof citesteRecenziiGbp>> | undefined
+  if (process.env.RECENZII_SURSA === 'gbp') {
+    await connection()
+    recenziiGbp = await citesteRecenziiGbp()
+  }
 
   const [categories, allProductsResult, articles] = await Promise.all([
     listCategories(undefined, { staticCache: true }).catch(() => [] as HttpTypes.StoreProductCategory[]),
@@ -139,7 +150,7 @@ export default async function HomePage({ params }: Props) {
               />
               {/* dreapta: sus articolul in rotatie, jos recenziile Google;
                   fara recenzii revine la 2 articole (ticker la 3+, altfel static) */}
-              <HeroSideReviews cards={articleCards.length >= 2 ? articleCards : heroProps.sideCards} />
+              <HeroSideReviews cards={articleCards.length >= 2 ? articleCards : heroProps.sideCards} gbp={recenziiGbp} />
             </div>
           ) : (
             <Hero {...heroProps} headingLevel="h1" />
