@@ -5,6 +5,13 @@ Format: data + commits + descriere + deploy URL + confirmare user.
 
 ---
 
+## 2026-12-25 -- Articolele de blog nu mai depasesc latimea telefonului
+
+- Cauza: sub 980 px grila articolului avea `grid-template-columns:1fr`, deci coloana lua latimea minima a celui mai lat continut. Tabelul cu cinci coloane din articolul programat pe 07.01 (`tratament-exterior-iarna-deviz`) avea 437 px minim, iar corpul si cuprinsul se intindeau la 437 px intr-un ecran de 390 (OPS-11040, OPS-11046).
+- Corectura, numai in stilurile articolului: grila `minmax(0,1fr)` sub 980 px; sub 720 px tabelul are celule mai stranse si, daca tot nu incape, se deruleaza in propriul container. Desktopul e neschimbat.
+- Verificat pe previzualizarea ramurii `reparatie/OPS-11046` si apoi pe ardmag.ro, la 390, 768 si 1440 px, pe articole publicate cu tabel si cuprins. Dosarul verificarii: aibaza-paperclip `docs/reparatii/OPS-11046/`.
+- Confirmarea: comitetul, pe previzualizarea refacuta de Publicare. ClickUp: conectorul nu e autorizat in sesiune.
+
 ## 2026-12-11 -- Adaugarea in cos nu mai dureaza 15-22 s in timpul publicarilor
 
 - Cauza: build-ul de productie Vercel pregenera 781 de pagini (72 produse x 9 tari + 64 categorii) cu 3 workeri x 8 pagini, direct din backend-ul Medusa de productie. Timp de ~12 minute, `GET /store/products` raspundea in 10-19 s, iar `POST /store/carts` si `line-items` in 4-16 s (Railway httpLogs, IP-ul build-ului iad1). Fereastra se suprapune exact cu „Generating static pages” din build-ul `pkbyasybg` (21:49-22:01 UTC). Acelasi tipar apare la build-ul din 08.12 (08:22-08:29), deci problema era veche si nu tine de mutarea pe R2 EU. Smoke-ul din seara asta a rulat in timpul build-ului pornit de commitul de documentatie `7d72821`.
