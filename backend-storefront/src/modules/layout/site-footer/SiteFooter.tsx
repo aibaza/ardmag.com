@@ -53,16 +53,16 @@ function NewsletterForm({ privacyHref }: { privacyHref: string }) {
   }
 
   return (
-    <>
-      <form className="news-form" onSubmit={handleSubmit}>
+    <form onSubmit={handleSubmit}>
+      <div className="news-form">
         <input ref={inputRef} type="email" placeholder="email@firma.ro" aria-label="email" required disabled={isPending} suppressHydrationWarning />
         <button type="submit" disabled={isPending}>{isPending ? "..." : "Abonează-mă"}</button>
-      </form>
+      </div>
       <label className="news-consent">
-        <input type="checkbox" defaultChecked />
+        <input type="checkbox" required disabled={isPending} />
         <span>Sunt de acord cu <a href={privacyHref} style={{ color: 'var(--stone-300)', textDecoration: 'underline' }}>prelucrarea datelor</a> pentru comunicări comerciale.</span>
       </label>
-    </>
+    </form>
   )
 }
 

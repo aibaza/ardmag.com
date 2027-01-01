@@ -89,8 +89,8 @@ export default function RootLayout(props: { children: React.ReactNode }) {
         <Providers>
           <OrganizationJsonLd />
           <WebSiteJsonLd />
-          {props.children}
           <CookieConsentBanner />
+          {props.children}
           <GoogleAnalytics />
           <MetaPixel />
           <FastNav />

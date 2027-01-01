@@ -1378,6 +1378,11 @@ a.badge:hover{transform:translateY(-1px)}
 @media(max-width:400px){
   .cookie-banner{left:0;right:0;bottom:0;width:100%;max-width:100%;border-radius:2px 2px 0 0}
 }
+/* Keep the article readable before the reader makes a cookie choice. */
+body:has(.article-head) .cookie-banner{
+  position:relative;inset:auto;width:100%;max-width:none;
+  border-radius:0;box-shadow:none;z-index:auto;
+}
 @media (prefers-reduced-motion: reduce) { .uiv-loader { animation: none; } }
 
 /* ── Logo dark/light swap ───────────────────────────────────────── */
