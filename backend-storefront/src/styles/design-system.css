@@ -1653,6 +1653,7 @@ a.badge:hover{transform:translateY(-1px)}
   .prose-article tbody td{padding:8px 6px}
 }
 
+.prose-article img{display:block;max-width:100%;height:auto}
 .prose-article figure{margin:1.8em 0}
 .prose-article figure figcaption{margin-top:10px;font-size:13px;color:var(--fg-muted);line-height:1.4;padding-left:14px;border-left:2px solid var(--rule)}
 
